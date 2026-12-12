@@ -1,14 +1,14 @@
-<img src="./assets/driving.png" width="100%" alt="Guo Fan — Autonomous driving, 3D perception, multimodal AI and world models">
+<img src="./assets/world-models.png" width="100%" alt="Guo Fan — World models, autonomous driving and multimodal fusion">
 
-I’m **Guo Fan**, a computer science student at the [University of Electronic Science and Technology of China](https://www.uestc.edu.cn/) in Chengdu, China. My focus is **autonomous driving**. I’m interested in how models combine camera images and LiDAR to understand a scene, and how world models predict what happens next.
+I’m **Guo Fan**, a computer science student at the [University of Electronic Science and Technology of China](https://www.uestc.edu.cn/) in Chengdu, China.
 
-> **Open to algorithm internships** with autonomous driving and AI teams at tech companies and automakers.<br>
-> **实习求职方向**　自动驾驶感知　/　多模态融合　/　世界模型
+I focus on **world models** that predict how an environment changes in response to an agent’s actions. In **autonomous driving**, I’m interested in using camera and LiDAR data to predict how traffic might evolve if a vehicle brakes or changes lanes.
+
+> **Open to algorithm internships** in world models, perception for autonomous driving and multimodal fusion.<br>
+> **实习求职方向**　世界模型　/　自动驾驶感知　/　多模态融合
 
 ## Technical skills
 
 <img src="./assets/vision.svg" width="20" height="20" align="center" alt=""> &nbsp; **Vision and deep learning** &nbsp; `Python` `PyTorch` `NumPy` `OpenCV`
 
 <img src="./assets/cube.svg" width="20" height="20" align="center" alt=""> &nbsp; **3D perception** &nbsp; `MMDetection3D` `nuScenes`
-
-<img src="./assets/code.svg" width="20" height="20" align="center" alt=""> &nbsp; **Data pipelines and testing** &nbsp; `HTTPX` `Beautiful Soup` `pytest` `GitHub Actions`
