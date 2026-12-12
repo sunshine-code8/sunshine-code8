@@ -1,0 +1,44 @@
+name: Refresh profile activity
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '3-58/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: profile-activity
+
+jobs:
+  chart:
+    if: github.repository == 'sunshine-code8/sunshine-code8' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Render the public calendar and commit count
+        env:
+          COMMIT_SEARCH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/activity.py > "$RUNNER_TEMP/activity.svg"
+
+      - name: Update only the chart on the activity branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          file="$RUNNER_TEMP/activity.svg"
+          path="repos/$GITHUB_REPOSITORY/contents/activity.svg"
+          sha="$(gh api "$path?ref=activity" --jq .sha)"
+          if [[ "$(git hash-object --no-filters "$file")" == "$sha" ]]; then
+            echo "Chart is up to date."
+            exit 0
+          fi
+          gh api --silent --method PUT "$path" \
+            -f branch=activity -f sha="$sha" \
+            -f message="Refresh public GitHub activity" \
+            -f "content=$(base64 -w0 "$file")"

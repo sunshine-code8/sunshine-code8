@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08162e">
+  <meta name="referrer" content="no-referrer">
+  <title>Guo Fan · Public commits</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./live.js"></script>
+</head>
+<body>
+  <main>
+    <nav>
+      <a href="https://github.com/sunshine-code8" aria-label="Guo Fan on GitHub">
+        <svg width="31" height="34" viewBox="0 0 48 54" fill="none" stroke="#44edd3" stroke-width="3.7" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 26V13L24 2l21 11v13L24 38ZM3 13l21 12 21-12M24 25v13M3 36l21 12 21-12"/>
+        </svg>
+        Guo Fan<span>↗</span>
+      </a>
+      <div class="tools">
+        <span id="state" role="status">Checking GitHub</span>
+        <button type="button" id="refresh" title="Refresh now" aria-label="Refresh now">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10a9 9 0 1 0-1.5 7M21 4v6h-6"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+    <article>
+      <div class="heading">
+        <h1>Public commits<span>.</span></h1>
+        <div class="range" role="group" aria-label="Chart period">
+          <button id="year" aria-pressed="true">12 months</button>
+          <button id="month" aria-pressed="false">30 days</button>
+        </div>
+      </div>
+      <p id="error" role="alert" hidden></p>
+      <div id="summary">
+        <div><span>Commits</span><b id="total">—</b></div>
+        <div><span>Days with commits</span><b id="active">—</b></div>
+        <div><span>Latest in range</span><b id="latest">—</b></div>
+      </div>
+      <figure>
+        <figcaption><span id="period"></span><strong id="detail" aria-live="polite"></strong></figcaption>
+        <div id="chart" role="group" aria-label="Commit counts"></div>
+      </figure>
+      <img hidden id="fallback" alt="Last published contribution chart and public commit total">
+      <noscript>Enable JavaScript for live updates.</noscript>
+    </article>
+    <footer>
+      <a href="https://github.com/search?q=author%3Asunshine-code8+is%3Apublic&amp;type=commits">Public commits indexed by GitHub on default branches ↗</a>
+      <span id="updated">Times in Shanghai · UTC+8</span>
+    </footer>
+  </main>
+</body>
+</html>
